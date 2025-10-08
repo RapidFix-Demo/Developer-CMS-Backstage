@@ -35,4 +35,5 @@ export const GroupedResponsesContext = createContext<GroupedResponses>({
   customResources: [],
   statefulsets: [],
   persistentVolumes: [],
+  persistentVolumeClaims: [],
 });
