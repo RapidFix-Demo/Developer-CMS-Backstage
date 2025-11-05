@@ -14,7 +14,44 @@
  * limitations under the License.
  */
 
-import { JsonValue } from '@backstage/types';
+import { JsonObject, JsonValue } from '@backstage/types';
+
+/**
+ * The shape of a task definition as returned by the service's REST API.
+ * Taken from packages/backend-defaults/src/entrypoints/scheduler/lib/types.ts
+ */
+export interface TaskApiTasksResponse {
+  taskId: string;
+  pluginId: string;
+  scope: 'global' | 'local';
+  settings: { version: number } & JsonObject;
+  taskState:
+    | {
+        status: 'running';
+        startedAt: string;
+        timesOutAt?: string;
+        lastRunError?: string;
+        lastRunEndedAt?: string;
+      }
+    | {
+        status: 'idle';
+        startsAt?: string;
+        lastRunError?: string;
+        lastRunEndedAt?: string;
+      }
+    | null;
+  workerState:
+    | {
+        status: 'initial-wait';
+      }
+    | {
+        status: 'idle';
+      }
+    | {
+        status: 'running';
+      }
+    | null;
+}
 
 /** @public */
 export type Endpoint = {
@@ -65,4 +102,15 @@ export type ConfigError = {
   message: string;
   messages?: string[];
   stack?: string;
+};
+
+/** @public */
+export type ScheduledTasks = {
+  scheduledTasks?: TaskApiTasksResponse[];
+  error?: string;
+};
+
+/** @public */
+export type TriggerScheduledTask = {
+  error?: string;
 };
