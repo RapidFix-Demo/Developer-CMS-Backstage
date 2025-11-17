@@ -33,6 +33,9 @@ export const AppLanguageApi = ApiBlueprint.make({
         errorApi: errorApiRef,
       },
       factory: ({ storageApi, errorApi }) =>
-        AppLanguageSelector.createWithStorage({}, storageApi, errorApi),
+        AppLanguageSelector.createWithStorage({
+          storageApi,
+          errorApi,
+        }),
     }),
 });
