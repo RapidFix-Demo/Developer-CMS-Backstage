@@ -23,6 +23,7 @@ export const instanceMetadataServiceRef = createServiceRef<
   import('./InstanceMetadataService').InstanceMetadataService
 >({
   id: 'core.instanceMetadata',
+  scope: 'root',
 });
 
 /**
@@ -53,4 +54,15 @@ export const actionsRegistryServiceRef = createServiceRef<
   import('./ActionsRegistryService').ActionsRegistryService
 >({
   id: 'alpha.core.actionsRegistry',
+});
+
+/**
+ * Read information about your current Backstage deployment.
+ * @alpha
+ */
+export const rootSystemMetadataServiceRef = createServiceRef<
+  import('./RootSystemMetadataService').RootSystemMetadataService
+>({
+  id: 'alpha.core.rootSystemMetadata',
+  scope: 'root',
 });

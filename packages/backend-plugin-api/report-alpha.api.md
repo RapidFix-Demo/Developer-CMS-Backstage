@@ -124,7 +124,28 @@ export interface InstanceMetadataService {
 // @alpha (undocumented)
 export const instanceMetadataServiceRef: ServiceRef<
   InstanceMetadataService,
-  'plugin',
+  'root',
+  'singleton'
+>;
+
+// @public (undocumented)
+export interface RootSystemMetadataService {
+  // (undocumented)
+  getInstalledPlugins: () => Promise<
+    ReadonlyArray<RootSystemMetadataServicePluginInfo>
+  >;
+}
+
+// @public (undocumented)
+export interface RootSystemMetadataServicePluginInfo {
+  // (undocumented)
+  readonly pluginId: string;
+}
+
+// @alpha
+export const rootSystemMetadataServiceRef: ServiceRef<
+  RootSystemMetadataService,
+  'root',
   'singleton'
 >;
 
