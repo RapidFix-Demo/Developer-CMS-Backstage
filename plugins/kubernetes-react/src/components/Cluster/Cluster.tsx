@@ -46,7 +46,6 @@ import { StatusError, StatusOK } from '@backstage/core-components';
 import { PodMetricsContext } from '../../hooks/usePodMetrics';
 import { useTranslationRef } from '@backstage/core-plugin-api/alpha';
 import { kubernetesReactTranslationRef } from '../../translation';
-import { PersistentVolumesAccordions } from '../PersistentVolumesAccordions';
 
 type ClusterSummaryProps = {
   clusterName: string;
