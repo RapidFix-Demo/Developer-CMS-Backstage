@@ -1,5 +1,11 @@
 # @backstage/repo-tools
 
+## 0.16.1-next.1
+
+### Patch Changes
+
+- d1e38a7: Properly create workspace in OS temporary directory for `generate-patch` command
+
 ## 0.16.1-next.0
 
 ### Patch Changes

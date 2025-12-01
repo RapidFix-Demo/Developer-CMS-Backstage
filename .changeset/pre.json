@@ -207,14 +207,18 @@
     "@backstage/plugin-user-settings-common": "0.0.1"
   },
   "changesets": [
+    "bumpy-planets-go",
     "chatty-sides-wear",
     "chilly-hotels-walk",
     "clean-toys-reply",
+    "common-coins-stare",
+    "create-app-1764581944",
     "famous-jars-lose",
     "fine-eagles-sleep",
     "flat-pillows-rush",
     "four-peaches-train",
     "fruity-rivers-arrive",
+    "fuzzy-trees-live",
     "gentle-trains-juggle",
     "happy-bottles-invite",
     "kind-hoops-double",
@@ -224,11 +228,17 @@
     "many-planes-join",
     "metal-boxes-laugh",
     "metal-humans-lose",
+    "neat-pens-clean",
+    "nice-trams-shake",
+    "open-points-beam",
     "quiet-hats-sleep",
     "short-groups-knock",
     "slick-books-sleep",
+    "slick-onions-wash",
+    "slimy-islands-play",
     "spicy-teeth-study",
     "stale-eagles-rush",
+    "tough-lies-grow",
     "twenty-ducks-relate"
   ]
 }

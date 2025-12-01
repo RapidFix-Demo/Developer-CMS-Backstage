@@ -1,5 +1,12 @@
 # @backstage/core-components
 
+## 0.18.4-next.1
+
+### Patch Changes
+
+- 207c3c8: long words like urls now breaks to new line on warning panels instead of overflowing the container
+- 5d52dab: Add i18n support for LogViewer search control
+
 ## 0.18.4-next.0
 
 ### Patch Changes
