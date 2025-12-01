@@ -1,5 +1,16 @@
 # example-app
 
+## 0.2.116-next.1
+
+### Patch Changes
+
+- Updated dependencies
+  - @backstage/ui@0.10.0-next.1
+  - @backstage/core-components@0.18.4-next.1
+  - @backstage/plugin-scaffolder-react@1.19.4-next.1
+  - @backstage/plugin-techdocs@1.16.1-next.1
+  - @backstage/plugin-mui-to-bui@0.2.2-next.1
+
 ## 0.2.116-next.0
 
 ### Patch Changes
