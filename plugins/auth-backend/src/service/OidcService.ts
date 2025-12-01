@@ -26,6 +26,8 @@ import crypto from 'crypto';
 import { OidcDatabase } from '../database/OidcDatabase';
 import { DateTime } from 'luxon';
 import matcher from 'matcher';
+import { offlineAccessServiceRef } from './OfflineAccessService';
+import { readDcrTokenExpiration } from './readTokenExpiration';
 
 export class OidcService {
   private readonly auth: AuthService;
@@ -34,6 +36,7 @@ export class OidcService {
   private readonly userInfo: UserInfoDatabase;
   private readonly oidc: OidcDatabase;
   private readonly config: RootConfigService;
+  private readonly offlineAccess?: typeof offlineAccessServiceRef.T;
 
   private constructor(
     auth: AuthService,
@@ -42,6 +45,7 @@ export class OidcService {
     userInfo: UserInfoDatabase,
     oidc: OidcDatabase,
     config: RootConfigService,
+    offlineAccess?: typeof offlineAccessServiceRef.T,
   ) {
     this.auth = auth;
     this.tokenIssuer = tokenIssuer;
@@ -49,6 +53,7 @@ export class OidcService {
     this.userInfo = userInfo;
     this.oidc = oidc;
     this.config = config;
+    this.offlineAccess = offlineAccess;
   }
 
   static create(options: {
@@ -58,6 +63,7 @@ export class OidcService {
     userInfo: UserInfoDatabase;
     oidc: OidcDatabase;
     config: RootConfigService;
+    offlineAccess?: typeof offlineAccessServiceRef.T;
   }) {
     return new OidcService(
       options.auth,
@@ -66,6 +72,7 @@ export class OidcService {
       options.userInfo,
       options.oidc,
       options.config,
+      options.offlineAccess,
     );
   }
 
@@ -89,13 +96,13 @@ export class OidcService {
         'PS512',
         'EdDSA',
       ],
-      scopes_supported: ['openid'],
+      scopes_supported: ['openid', 'offline_access'],
       token_endpoint_auth_methods_supported: [
         'client_secret_basic',
         'client_secret_post',
       ],
       claims_supported: ['sub', 'ent'],
-      grant_types_supported: ['authorization_code'],
+      grant_types_supported: ['authorization_code', 'refresh_token'],
       authorization_endpoint: `${this.baseUrl}/v1/authorize`,
       registration_endpoint: `${this.baseUrl}/v1/register`,
       code_challenge_methods_supported: ['S256', 'plain'],
@@ -415,13 +422,75 @@ export class OidcService {
       },
     });
 
+    // Check if offline_access scope is requested
+    let refreshToken: string | undefined;
+    if (
+      session.scope?.includes('offline_access') &&
+      this.offlineAccess &&
+      session.clientId
+    ) {
+      refreshToken = await this.offlineAccess.issueRefreshToken({
+        userEntityRef: session.userEntityRef,
+        oidcClientId: session.clientId,
+      });
+    }
+
     return {
       accessToken: token,
       tokenType: 'Bearer',
       expiresIn: expiresIn,
       idToken: token,
       scope: session.scope || 'openid',
+      refreshToken,
     };
+  }
+
+  public async refreshAccessToken(params: { refreshToken: string }): Promise<{
+    accessToken: string;
+    tokenType: string;
+    expiresIn: number;
+    refreshToken: string;
+  }> {
+    if (!this.offlineAccess) {
+      throw new InputError('Refresh tokens are not enabled');
+    }
+
+    const { accessToken, refreshToken } =
+      await this.offlineAccess.refreshAccessToken({
+        refreshToken: params.refreshToken,
+        tokenIssuer: this.tokenIssuer,
+      });
+
+    const expiresIn = readDcrTokenExpiration(this.config);
+
+    return {
+      accessToken,
+      tokenType: 'Bearer',
+      expiresIn,
+      refreshToken,
+    };
+  }
+
+  /**
+   * Verifies client credentials against the registered OIDC clients
+   */
+  public async verifyClientCredentials(options: {
+    clientId: string;
+    clientSecret: string;
+  }): Promise<boolean> {
+    const { clientId, clientSecret } = options;
+    const client = await this.oidc.getClient({ clientId });
+    return Boolean(client && client.clientSecret === clientSecret);
+  }
+
+  /**
+   * Revoke a refresh token if offline access is enabled
+   */
+  public async revokeRefreshToken(token: string): Promise<void> {
+    if (!this.offlineAccess) {
+      return;
+    }
+    await this.offlineAccess.revokeRefreshToken(token);
   }
 
   private verifyPkce(
