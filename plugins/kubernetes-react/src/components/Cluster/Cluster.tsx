@@ -34,6 +34,8 @@ import { ConfigmapsAccordions } from '../ConfigmapsAccordions';
 import { CronJobsAccordions } from '../CronJobsAccordions';
 import { CustomResources } from '../CustomResources';
 import { DaemonSetsAccordions } from '../DaemonSetsAccordions';
+import { PersistentVolumesAccordions } from '../PersistentVolumesAccordions';
+import { PersistentVolumeClaimsAccordions } from '../PersistentVolumesClaimsAccordions';
 import {
   ClusterContext,
   GroupedResponsesContext,
@@ -179,6 +181,16 @@ export const Cluster = ({ clusterObjects, podsWithErrors }: ClusterProps) => {
                   {groupedResponses.configMaps.length > 0 ? (
                     <Grid item>
                       <ConfigmapsAccordions />
+                    </Grid>
+                  ) : undefined}
+                  {groupedResponses.persistentVolumes.length > 0 ? (
+                    <Grid item>
+                      <PersistentVolumesAccordions />
+                    </Grid>
+                  ) : undefined}
+                  {groupedResponses.persistentVolumeClaims.length > 0 ? (
+                    <Grid item>
+                      <PersistentVolumeClaimsAccordions />
                     </Grid>
                   ) : undefined}
                   {groupedResponses.cronJobs.length > 0 ? (

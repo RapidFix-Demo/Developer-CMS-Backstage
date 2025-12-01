@@ -61,6 +61,12 @@ export const groupResponses = (
         case 'daemonsets':
           prev.daemonSets.push(...next.resources);
           break;
+        case 'persistentvolumes':
+          prev.persistentVolumes.push(...next.resources);
+          break;
+        case 'persistentvolumeclaims':
+          prev.persistentVolumeClaims.push(...next.resources);
+          break;
         default:
       }
       return prev;
@@ -78,6 +84,8 @@ export const groupResponses = (
       customResources: [],
       statefulsets: [],
       daemonSets: [],
+      persistentVolumes: [],
+      persistentVolumeClaims: [],
     } as GroupedResponses,
   );
 };
